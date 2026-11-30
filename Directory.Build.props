@@ -1,0 +1,35 @@
+<Project>
+
+  <!-- Per-machine settings such as AxiomVergePath. Not committed; see README. -->
+  <Import Project="$(MSBuildThisFileDirectory)Local.props" Condition="Exists('$(MSBuildThisFileDirectory)Local.props')" />
+
+  <PropertyGroup>
+    <!-- The game runs on .NET Framework 4.x (Mono on Linux), so mods target it too. -->
+    <TargetFramework>net462</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- Default Steam install locations. Override with Local.props or an AxiomVergePath environment variable. -->
+  <PropertyGroup Condition="'$(AxiomVergePath)' == ''">
+    <AxiomVergePath Condition="$([MSBuild]::IsOSPlatform('Windows'))">C:\Program Files (x86)\Steam\steamapps\common\Axiom Verge</AxiomVergePath>
+    <AxiomVergePath Condition="$([MSBuild]::IsOSPlatform('Linux'))">$(HOME)/.local/share/Steam/steamapps/common/Axiom Verge</AxiomVergePath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AxiomVergePath>$([MSBuild]::EnsureTrailingSlash('$(AxiomVergePath)'))</AxiomVergePath>
+    <!-- Where Breach puts its own assemblies inside the game folder. -->
+    <BreachPath Condition="'$(BreachPath)' == ''">$(AxiomVergePath)</BreachPath>
+    <BreachPath>$([MSBuild]::EnsureTrailingSlash('$(BreachPath)'))</BreachPath>
+  </PropertyGroup>
+
+  <!-- Everything here already ships with the game or Breach: never copy it into a mod folder. -->
+  <ItemGroup>
+    <Reference Include="AxiomVerge" HintPath="$(AxiomVergePath)AxiomVerge.exe" Private="false" />
+    <Reference Include="FNA" HintPath="$(AxiomVergePath)FNA.dll" Private="false" />
+    <Reference Include="log4net" HintPath="$(AxiomVergePath)log4net.dll" Private="false" />
+    <Reference Include="Breach.API" HintPath="$(BreachPath)Breach.API.dll" Private="false" />
+    <Reference Include="MMHOOK_AxiomVerge" HintPath="$(BreachPath)MMHOOK_AxiomVerge.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

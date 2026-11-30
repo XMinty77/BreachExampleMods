@@ -1,0 +1,31 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Folder name under the game's Mods/ folder. -->
+    <ModFolderName Condition="'$(ModFolderName)' == ''">$(MSBuildProjectName)</ModFolderName>
+    <ModDeployPath>$(AxiomVergePath)Mods/$(ModFolderName)/</ModDeployPath>
+  </PropertyGroup>
+
+  <!-- Every mod ships its mod.json next to its assembly. -->
+  <ItemGroup Condition="Exists('mod.json')">
+    <None Remove="mod.json" />
+    <None Include="mod.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(AxiomVergePath)AxiomVerge.exe')"
+           Text="Axiom Verge not found in '$(AxiomVergePath)'. Set AxiomVergePath in Local.props (see README)." />
+    <Error Condition="!Exists('$(BreachPath)Breach.API.dll')"
+           Text="Breach is not installed in '$(BreachPath)'. Install Breach into the game first." />
+  </Target>
+
+  <!-- dotnet build -p:DeployToGame=true copies the built mod into the game's Mods/ folder. -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <ItemGroup>
+      <ModFiles Include="$(OutDir)**/*" Exclude="$(OutDir)**/*.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(ModDeployPath)%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="$(MSBuildProjectName) -> $(ModDeployPath)" />
+  </Target>
+
+</Project>

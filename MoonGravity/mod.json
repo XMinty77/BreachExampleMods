@@ -1,0 +1,6 @@
+{
+  "id": "MoonGravity",
+  "name": "Moon Gravity",
+  "version": "1.0.0",
+  "assemblies": [ "MoonGravity.dll" ]
+}

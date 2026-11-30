@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Shared settings and game references live in Directory.Build.props/.targets at the repo root. -->
+
+</Project>
