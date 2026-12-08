@@ -2,6 +2,7 @@ using Breach;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using OuterBeyond;
+using OuterBeyond.Source.Engine.Console;
 
 namespace MoonGravity
 {
@@ -27,7 +28,7 @@ namespace MoonGravity
             // For the vast majority of hooking, the auto
             On.OuterBeyond.THTrace.GetGravity += ScaleGravity;
             On.OuterBeyond.THTrace.GetJumpReleaseGravity += ScaleJumpReleaseGravity;
-            On.OuterBeyond.THGame.Update += PollToggleKey;
+            On.OuterBeyond.THInput.Update += PollToggleKey;
 
             Logger.Info($"Moon gravity on. Press {ToggleKey} to toggle.");
         }
@@ -39,7 +40,7 @@ namespace MoonGravity
             // For your own manual hooks, call Dispose on the hook object
             On.OuterBeyond.THTrace.GetGravity -= ScaleGravity;
             On.OuterBeyond.THTrace.GetJumpReleaseGravity -= ScaleJumpReleaseGravity;
-            On.OuterBeyond.THGame.Update -= PollToggleKey;
+            On.OuterBeyond.THInput.Update -= PollToggleKey;
         }
 
         private float ScaleGravity(On.OuterBeyond.THTrace.orig_GetGravity orig, THTrace self)
@@ -56,17 +57,19 @@ namespace MoonGravity
             return enabled ? gravity * GravityScale : gravity;
         }
 
-        private void PollToggleKey(On.OuterBeyond.THGame.orig_Update orig, THGame self, GameTime gameTime)
+        private void PollToggleKey(On.OuterBeyond.THInput.orig_Update orig, THInput self, float elapsedFrames)
         {
-            // Update the game as normal
-            orig(self, gameTime);
+            // Update inputs as normal
+            orig(self, elapsedFrames);
 
             // Toggle on the press, not every frame the key is held
             bool down = Keyboard.GetState().IsKeyDown(ToggleKey);
             if (down && !toggleWasDown)
             {
                 enabled = !enabled;
-                Logger.Info($"Moon gravity {(enabled ? "on" : "off")}.");
+                var message = $"Moon gravity {(enabled ? "on" : "off")}.";
+                DebugConsole.WriteLine(message);
+                Logger.Info(message);
             }
             toggleWasDown = down;
         }

@@ -15,7 +15,7 @@
   <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(AxiomVergePath)AxiomVerge.exe')"
            Text="Axiom Verge not found in '$(AxiomVergePath)'. Set AxiomVergePath in Local.props (see README)." />
-    <Error Condition="!Exists('$(BreachPath)Breach.API.dll')"
+    <Error Condition="!Exists('$(BreachPath)Bin/AxiomVerge.Breach.exe')"
            Text="Breach is not installed in '$(BreachPath)'. Install Breach into the game first." />
   </Target>
 

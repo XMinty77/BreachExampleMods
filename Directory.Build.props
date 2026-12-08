@@ -19,17 +19,17 @@
   <PropertyGroup>
     <AxiomVergePath>$([MSBuild]::EnsureTrailingSlash('$(AxiomVergePath)'))</AxiomVergePath>
     <!-- Where Breach puts its own assemblies inside the game folder. -->
-    <BreachPath Condition="'$(BreachPath)' == ''">$(AxiomVergePath)</BreachPath>
+    <BreachPath Condition="'$(BreachPath)' == ''">$(AxiomVergePath)Breach</BreachPath>
     <BreachPath>$([MSBuild]::EnsureTrailingSlash('$(BreachPath)'))</BreachPath>
   </PropertyGroup>
 
   <!-- Everything here already ships with the game or Breach: never copy it into a mod folder. -->
   <ItemGroup>
-    <Reference Include="AxiomVerge" HintPath="$(AxiomVergePath)AxiomVerge.exe" Private="false" />
+    <Reference Include="AxiomVerge" HintPath="$(BreachPath)Ref/pub_AxiomVerge.exe" Private="false" />
     <Reference Include="FNA" HintPath="$(AxiomVergePath)FNA.dll" Private="false" />
     <Reference Include="log4net" HintPath="$(AxiomVergePath)log4net.dll" Private="false" />
-    <Reference Include="Breach.API" HintPath="$(BreachPath)Breach.API.dll" Private="false" />
-    <Reference Include="MMHOOK_AxiomVerge" HintPath="$(BreachPath)MMHOOK_AxiomVerge.dll" Private="false" />
+    <Reference Include="Breach.API" HintPath="$(BreachPath)Bin/Breach.API.dll" Private="false" />
+    <Reference Include="AxiomVerge.Hooks" HintPath="$(BreachPath)Bin/AxiomVerge.Hooks.dll" Private="false" />
   </ItemGroup>
 
 </Project>
